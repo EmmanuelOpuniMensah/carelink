@@ -4,9 +4,7 @@ An Android welfare check-in app that helps council staff coordinate welfare visi
 
 Built in **Kotlin** with **Jetpack Compose** and a local **SQLite** database for the CSY2091 Mobile Application Development module at the University of Northampton.
 
-<!-- Add 2–4 screenshots here, e.g. login, coordinator and worker screens:
-![Login screen](screenshots/login.png)
--->
+![CareLink screens for each role](screenshots/overview.png)
 
 ## The problem
 
@@ -63,26 +61,32 @@ app/src/main/java/com/example/as4/
 ├── LoginScreen.kt / RegisterScreen.kt
 ├── ResidentScreen.kt / CoordinatorScreen.kt / WorkerScreen.kt
 ├── ReviewerScreen.kt / AdminScreen.kt
-└── Userclass.kt / WelfareRequest.kt / AuditLog.kt   Data classes
+├── Userclass.kt / WelfareRequest.kt / AuditLog.kt   Data classes
+└── ui/theme/            Colours, typography and theme
 ```
 
 The database has three tables: `tblUsers`, `tblRequests` and `tblAudit`.
+
+This repository contains the app's Kotlin source files. The Gradle build files are not included.
 
 ## Testing
 
 30 manual test cases covered login, registration, request submission, assignment, visit completion, verification and escalation. All 30 passed.
 
-## Running the app
+## Demo accounts
 
-1. Clone the repository and open it in **Android Studio**.
-2. Let Gradle sync, then run it on an emulator or Android device.
-3. Register a Resident account, or sign in as an Admin to create staff accounts.
+When the database is first created, the app adds one demo account for each staff role (`coordinator@carelink.com`, `worker@carelink.com`, `reviewer@carelink.com` and `admin@carelink.com`). Residents register through the app.
 
-If you change the database schema, uninstall the app first so the database is recreated.
+## Screenshots
+
+| Sign in | Coordinator | Admin audit trail |
+|---|---|---|
+| ![Sign in](screenshots/login.png) | ![Coordinator assigning a request](screenshots/coordinator-assign.png) | ![Admin audit trail](screenshots/admin-audit-trail.png) |
 
 ## What I would improve next
 
 - **Stronger password storage:** move from SHA-256 to a salted, slow hashing algorithm such as bcrypt or Argon2
+- **No shared default passwords:** require demo staff accounts to set their own password on first sign-in
 - **Cloud database (e.g. Firebase)** so staff on different devices see the same data in real time
 - **Push notifications** when a visit is assigned
 - **Date picker** for deadlines instead of typing dd/MM/yyyy
